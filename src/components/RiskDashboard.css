@@ -1,0 +1,822 @@
+/* =========================================================
+   SCAMSHIELD AI — RISK DASHBOARD
+========================================================= */
+
+.risk-dashboard {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+
+/* =========================================================
+   MAIN RISK CARD
+========================================================= */
+
+.risk-main-card {
+    position: relative;
+    overflow: hidden;
+
+    padding: 28px;
+
+    border-radius: 20px;
+
+    background:
+            radial-gradient(
+                    circle at 15% 20%,
+                    rgba(99, 102, 241, 0.12),
+                    transparent 30%
+            ),
+            linear-gradient(
+                    145deg,
+                    rgba(15, 23, 42, 0.95),
+                    rgba(15, 23, 42, 0.72)
+            );
+
+    border:
+            1px solid
+            rgba(148, 163, 184, 0.11);
+
+    box-shadow:
+            0 20px 60px
+            rgba(0, 0, 0, 0.18);
+}
+
+.risk-main-card::after {
+    content: "";
+
+    position: absolute;
+
+    width: 220px;
+    height: 220px;
+
+    right: -90px;
+    bottom: -100px;
+
+    border-radius: 50%;
+
+    background:
+            rgba(99, 102, 241, 0.10);
+
+    filter: blur(40px);
+
+    pointer-events: none;
+}
+
+
+/* =========================================================
+   SCORE SECTION
+========================================================= */
+
+.risk-score-section {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+
+    gap: 30px;
+
+    z-index: 1;
+}
+
+
+/* =========================================================
+   RISK CIRCLE
+========================================================= */
+
+.risk-circle {
+    position: relative;
+
+    width: 150px;
+    height: 150px;
+
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background:
+            conic-gradient(
+                    currentColor 0deg,
+                    currentColor 260deg,
+                    rgba(51, 65, 85, 0.35) 260deg,
+                    rgba(51, 65, 85, 0.35) 360deg
+            );
+
+    color: #818cf8;
+
+    box-shadow:
+            0 0 45px
+            rgba(99, 102, 241, 0.15);
+}
+
+.risk-circle::before {
+    content: "";
+
+    position: absolute;
+
+    inset: 9px;
+
+    border-radius: 50%;
+
+    background: #080f22;
+
+    border:
+            1px solid
+            rgba(148, 163, 184, 0.08);
+}
+
+.risk-circle-inner {
+    position: relative;
+
+    z-index: 2;
+
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+}
+
+.risk-circle-inner strong {
+    font-size: 39px;
+
+    line-height: 1;
+
+    font-weight: 950;
+
+    color: #f8fafc;
+
+    letter-spacing: -2px;
+}
+
+.risk-circle-inner span {
+    margin-top: 5px;
+
+    color: #64748b;
+
+    font-size: 11px;
+
+    font-weight: 700;
+}
+
+
+/* =========================================================
+   RISK COLORS
+========================================================= */
+
+.risk-circle.low {
+    color: #22c55e;
+
+    box-shadow:
+            0 0 45px
+            rgba(34, 197, 94, 0.15);
+}
+
+.risk-circle.medium {
+    color: #eab308;
+
+    box-shadow:
+            0 0 45px
+            rgba(234, 179, 8, 0.15);
+}
+
+.risk-circle.high {
+    color: #f97316;
+
+    box-shadow:
+            0 0 45px
+            rgba(249, 115, 22, 0.18);
+}
+
+.risk-circle.critical {
+    color: #ef4444;
+
+    box-shadow:
+            0 0 50px
+            rgba(239, 68, 68, 0.22);
+}
+
+
+/* =========================================================
+   RISK SUMMARY
+========================================================= */
+
+.risk-summary {
+    display: flex;
+    align-items: center;
+
+    gap: 14px;
+}
+
+.risk-icon {
+    width: 48px;
+    height: 48px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 14px;
+
+    font-size: 21px;
+
+    font-weight: 900;
+
+    border: 1px solid;
+}
+
+.risk-icon.low {
+    color: #86efac;
+
+    background:
+            rgba(34, 197, 94, 0.08);
+
+    border-color:
+            rgba(34, 197, 94, 0.18);
+}
+
+.risk-icon.medium {
+    color: #fde047;
+
+    background:
+            rgba(234, 179, 8, 0.08);
+
+    border-color:
+            rgba(234, 179, 8, 0.18);
+}
+
+.risk-icon.high {
+    color: #fdba74;
+
+    background:
+            rgba(249, 115, 22, 0.08);
+
+    border-color:
+            rgba(249, 115, 22, 0.18);
+}
+
+.risk-icon.critical {
+    color: #fca5a5;
+
+    background:
+            rgba(239, 68, 68, 0.08);
+
+    border-color:
+            rgba(239, 68, 68, 0.18);
+}
+
+.risk-small-label {
+    display: block;
+
+    margin-bottom: 6px;
+
+    color: #64748b;
+
+    font-size: 9px;
+
+    font-weight: 900;
+
+    letter-spacing: 1.7px;
+}
+
+.risk-summary h2 {
+    margin: 0;
+
+    font-size: 25px;
+
+    font-weight: 950;
+
+    letter-spacing: -0.7px;
+}
+
+.risk-summary p {
+    margin: 7px 0 0;
+
+    color: #64748b;
+
+    font-size: 12px;
+}
+
+
+/* =========================================================
+   QUICK STATS
+========================================================= */
+
+.risk-quick-stats {
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, 1fr);
+
+    gap: 10px;
+
+    margin-top: 27px;
+
+    padding-top: 20px;
+
+    border-top:
+            1px solid
+            rgba(148, 163, 184, 0.08);
+}
+
+.risk-stat {
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 6px;
+
+    padding:
+            13px 15px;
+
+    border-radius: 12px;
+
+    background:
+            rgba(2, 6, 23, 0.40);
+
+    border:
+            1px solid
+            rgba(148, 163, 184, 0.05);
+}
+
+.risk-stat span {
+    color: #475569;
+
+    font-size: 8px;
+
+    font-weight: 900;
+
+    letter-spacing: 1.2px;
+}
+
+.risk-stat strong {
+    color: #cbd5e1;
+
+    font-size: 14px;
+
+    font-weight: 850;
+}
+
+
+/* =========================================================
+   ANALYSIS CARD
+========================================================= */
+
+.analysis-card {
+    padding: 21px;
+
+    border-radius: 16px;
+
+    background:
+            rgba(15, 23, 42, 0.70);
+
+    border:
+            1px solid
+            rgba(148, 163, 184, 0.08);
+
+    transition:
+            transform 0.2s ease,
+            border-color 0.2s ease;
+}
+
+.analysis-card:hover {
+    transform: translateY(-2px);
+
+    border-color:
+            rgba(129, 140, 248, 0.16);
+}
+
+
+/* =========================================================
+   CARD HEADER
+========================================================= */
+
+.analysis-card-header {
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 15px;
+
+    margin-bottom: 15px;
+}
+
+.analysis-label {
+    display: block;
+
+    margin-bottom: 5px;
+
+    color: #818cf8;
+
+    font-size: 8px;
+
+    font-weight: 900;
+
+    letter-spacing: 1.6px;
+}
+
+.analysis-card h3 {
+    margin: 0;
+
+    color: #e2e8f0;
+
+    font-size: 15px;
+
+    font-weight: 800;
+}
+
+.confidence-value {
+    color: #a5b4fc;
+
+    font-size: 22px;
+
+    font-weight: 950;
+}
+
+
+/* =========================================================
+   PROGRESS
+========================================================= */
+
+.progress-track {
+    width: 100%;
+
+    height: 8px;
+
+    overflow: hidden;
+
+    border-radius: 50px;
+
+    background:
+            rgba(51, 65, 85, 0.55);
+}
+
+.progress-fill {
+    height: 100%;
+
+    border-radius: inherit;
+
+    background:
+            linear-gradient(
+                    90deg,
+                    #4f46e5,
+                    #818cf8,
+                    #67e8f9
+            );
+
+    box-shadow:
+            0 0 15px
+            rgba(99, 102, 241, 0.30);
+
+    transition:
+            width 1s ease;
+}
+
+.analysis-description {
+    margin: 10px 0 0;
+
+    color: #475569;
+
+    font-size: 10px;
+}
+
+
+/* =========================================================
+   URL SECURITY
+========================================================= */
+
+.url-header {
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+}
+
+.url-icon {
+    width: 40px;
+    height: 40px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 11px;
+
+    background:
+            rgba(6, 182, 212, 0.08);
+
+    border:
+            1px solid
+            rgba(6, 182, 212, 0.14);
+
+    font-size: 17px;
+}
+
+.url-status {
+    display: flex;
+
+    align-items: center;
+
+    gap: 9px;
+
+    margin-top: 15px;
+
+    padding:
+            11px 13px;
+
+    border-radius: 10px;
+
+    background:
+            rgba(2, 6, 23, 0.45);
+
+    border:
+            1px solid
+            rgba(148, 163, 184, 0.06);
+
+    color: #cbd5e1;
+
+    font-size: 11px;
+}
+
+.url-status-dot {
+    width: 8px;
+    height: 8px;
+
+    border-radius: 50%;
+
+    background: #22c55e;
+
+    box-shadow:
+            0 0 10px
+            rgba(34, 197, 94, 0.60);
+}
+
+
+/* =========================================================
+   AI BADGE
+========================================================= */
+
+.brain-badge {
+    padding:
+            6px 9px;
+
+    border-radius: 50px;
+
+    color: #c7d2fe;
+
+    background:
+            rgba(99, 102, 241, 0.08);
+
+    border:
+            1px solid
+            rgba(99, 102, 241, 0.14);
+
+    font-size: 9px;
+
+    font-weight: 800;
+}
+
+
+/* =========================================================
+   REASONS
+========================================================= */
+
+.reason-list {
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 8px;
+}
+
+.reason-item {
+    display: flex;
+
+    align-items: flex-start;
+
+    gap: 10px;
+
+    padding:
+            11px 12px;
+
+    border-radius: 10px;
+
+    background:
+            rgba(2, 6, 23, 0.38);
+
+    border:
+            1px solid
+            rgba(148, 163, 184, 0.05);
+
+    color: #94a3b8;
+
+    font-size: 11px;
+
+    line-height: 1.5;
+}
+
+.reason-check {
+    width: 19px;
+    height: 19px;
+
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 6px;
+
+    color: #86efac;
+
+    background:
+            rgba(34, 197, 94, 0.09);
+
+    font-size: 10px;
+
+    font-weight: 900;
+}
+
+
+/* =========================================================
+   MESSAGE PREVIEW
+========================================================= */
+
+.message-secured {
+    padding:
+            5px 8px;
+
+    border-radius: 50px;
+
+    color: #86efac;
+
+    background:
+            rgba(34, 197, 94, 0.07);
+
+    font-size: 7px;
+
+    font-weight: 900;
+
+    letter-spacing: 1px;
+}
+
+.message-preview {
+    padding: 15px;
+
+    border-radius: 11px;
+
+    background:
+            rgba(2, 6, 23, 0.55);
+
+    border:
+            1px solid
+            rgba(148, 163, 184, 0.06);
+
+    color: #94a3b8;
+
+    font-size: 12px;
+
+    line-height: 1.7;
+
+    max-height: 180px;
+
+    overflow-y: auto;
+}
+
+.message-preview::-webkit-scrollbar {
+    width: 4px;
+}
+
+.message-preview::-webkit-scrollbar-thumb {
+    background: #334155;
+
+    border-radius: 20px;
+}
+
+
+/* =========================================================
+   CREATOR
+========================================================= */
+
+.risk-creator {
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    flex-wrap: wrap;
+
+    gap: 8px;
+
+    padding:
+            18px;
+
+    color: #475569;
+
+    font-size: 9px;
+
+    letter-spacing: 0.7px;
+
+    border-top:
+            1px solid
+            rgba(148, 163, 184, 0.06);
+}
+
+.risk-creator strong {
+    color: #818cf8;
+
+    font-size: 10px;
+
+    letter-spacing: 1px;
+}
+
+.risk-creator small {
+    width: 100%;
+
+    text-align: center;
+
+    margin-top: 2px;
+
+    color: #475569;
+
+    font-size: 9px;
+}
+
+.risk-creator small b {
+    margin-left: 5px;
+
+    color: #67e8f9;
+
+    font-weight: 900;
+
+    letter-spacing: 1px;
+
+    text-shadow:
+            0 0 12px
+            rgba(34, 211, 238, 0.30);
+}
+
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media (max-width: 700px) {
+
+    .risk-score-section {
+        flex-direction: column;
+
+        align-items: flex-start;
+    }
+
+    .risk-summary {
+        width: 100%;
+    }
+
+    .risk-quick-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .risk-circle {
+        width: 135px;
+        height: 135px;
+
+        align-self: center;
+    }
+
+    .risk-circle-inner strong {
+        font-size: 34px;
+    }
+}
+
+
+@media (max-width: 480px) {
+
+    .risk-main-card {
+        padding: 20px;
+    }
+
+    .analysis-card {
+        padding: 17px;
+    }
+
+    .risk-summary h2 {
+        font-size: 21px;
+    }
+
+    .risk-summary p {
+        font-size: 10px;
+    }
+
+    .risk-stat strong {
+        font-size: 13px;
+    }
+}

@@ -1,0 +1,2108 @@
+/* =========================================================
+   SCAMSHIELD AI — PREMIUM FRONTEND
+========================================================= */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family:
+          Inter,
+          ui-sans-serif,
+          system-ui,
+          -apple-system,
+          BlinkMacSystemFont,
+          "Segoe UI",
+          sans-serif;
+
+  background: #020617;
+  color: #f8fafc;
+}
+
+button {
+  font-family: inherit;
+}
+
+button:focus-visible {
+  outline: 2px solid #818cf8;
+  outline-offset: 3px;
+}
+
+
+/* =========================================================
+   APP
+========================================================= */
+
+.app-shell {
+  min-height: 100vh;
+
+  background:
+          radial-gradient(
+                  circle at 15% 10%,
+                  rgba(79, 70, 229, 0.14),
+                  transparent 28%
+          ),
+          radial-gradient(
+                  circle at 85% 20%,
+                  rgba(6, 182, 212, 0.09),
+                  transparent 25%
+          ),
+          radial-gradient(
+                  circle at 50% 100%,
+                  rgba(99, 102, 241, 0.08),
+                  transparent 30%
+          ),
+          #020617;
+}
+
+
+/* =========================================================
+   NAVBAR
+========================================================= */
+
+.navbar {
+  position: sticky;
+
+  top: 0;
+
+  z-index: 1000;
+
+  width: 100%;
+
+  min-height: 76px;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  gap: 25px;
+
+  padding: 0 42px;
+
+  background:
+          rgba(2, 6, 23, 0.78);
+
+  backdrop-filter: blur(20px);
+
+  -webkit-backdrop-filter: blur(20px);
+
+  border-bottom:
+          1px solid rgba(
+                  148,
+                  163,
+                  184,
+                  0.10
+          );
+}
+
+
+/* =========================================================
+   BRAND
+========================================================= */
+
+.brand {
+  display: flex;
+
+  align-items: center;
+
+  gap: 12px;
+
+  cursor: pointer;
+
+  user-select: none;
+}
+
+.brand-icon {
+  width: 43px;
+
+  height: 43px;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  border-radius: 13px;
+
+  font-size: 21px;
+
+  background:
+          linear-gradient(
+                  135deg,
+                  #4f46e5,
+                  #7c3aed
+          );
+
+  box-shadow:
+          0 0 25px
+          rgba(
+                  99,
+                  102,
+                  241,
+                  0.28
+          );
+}
+
+.brand div:last-child {
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 2px;
+}
+
+.brand strong {
+  font-size: 17px;
+
+  font-weight: 850;
+
+  letter-spacing: -0.3px;
+}
+
+.brand span {
+  color: #64748b;
+
+  font-size: 8px;
+
+  font-weight: 800;
+
+  letter-spacing: 2px;
+}
+
+
+/* =========================================================
+   NAVIGATION
+========================================================= */
+
+.nav-links {
+  display: flex;
+
+  align-items: center;
+
+  gap: 5px;
+
+  padding: 5px;
+
+  background:
+          rgba(
+                  15,
+                  23,
+                  42,
+                  0.65
+          );
+
+  border:
+          1px solid
+          rgba(
+                  148,
+                  163,
+                  184,
+                  0.08
+          );
+
+  border-radius: 13px;
+}
+
+.nav-link {
+  position: relative;
+
+  border: none;
+
+  background: transparent;
+
+  color: #64748b;
+
+  padding: 9px 17px;
+
+  border-radius: 9px;
+
+  font-size: 13px;
+
+  font-weight: 700;
+
+  cursor: pointer;
+
+  transition:
+          color 0.2s ease,
+          background 0.2s ease,
+          transform 0.2s ease;
+}
+
+.nav-link:hover {
+  color: #e2e8f0;
+
+  background:
+          rgba(
+                  255,
+                  255,
+                  255,
+                  0.04
+          );
+}
+
+.nav-link.active {
+  color: #ffffff;
+
+  background:
+          linear-gradient(
+                  135deg,
+                  #4f46e5,
+                  #6366f1
+          );
+
+  box-shadow:
+          0 5px 20px
+          rgba(
+                  79,
+                  70,
+                  229,
+                  0.25
+          );
+}
+
+
+/* =========================================================
+   AI STATUS
+========================================================= */
+
+.status-pill {
+  display: flex;
+
+  align-items: center;
+
+  gap: 8px;
+
+  padding: 8px 13px;
+
+  border-radius: 50px;
+
+  color: #86efac;
+
+  background:
+          rgba(
+                  34,
+                  197,
+                  94,
+                  0.07
+          );
+
+  border:
+          1px solid
+          rgba(
+                  34,
+                  197,
+                  94,
+                  0.16
+          );
+
+  font-size: 11px;
+
+  font-weight: 800;
+
+  white-space: nowrap;
+}
+
+.status-pill span {
+  width: 7px;
+
+  height: 7px;
+
+  border-radius: 50%;
+
+  background: #22c55e;
+
+  box-shadow:
+          0 0 10px
+          rgba(
+                  34,
+                  197,
+                  94,
+                  0.8
+          );
+
+  animation:
+          onlinePulse 2s infinite;
+}
+
+@keyframes onlinePulse {
+
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.4;
+  }
+}
+
+
+/* =========================================================
+   PAGE
+========================================================= */
+
+.app-page {
+  min-height:
+          calc(
+                  100vh - 76px
+          );
+
+  padding:
+          55px 24px 80px;
+}
+
+
+/* =========================================================
+   CONTENT
+========================================================= */
+
+.content-container {
+  width: 100%;
+
+  max-width: 1100px;
+
+  margin: 0 auto;
+}
+
+
+/* =========================================================
+   PAGE HEADING
+========================================================= */
+
+.page-heading {
+  display: flex;
+
+  align-items: flex-end;
+
+  justify-content: space-between;
+
+  gap: 25px;
+
+  margin-bottom: 32px;
+}
+
+.eyebrow {
+  display: inline-block;
+
+  margin-bottom: 9px;
+
+  color: #818cf8;
+
+  font-size: 10px;
+
+  font-weight: 900;
+
+  letter-spacing: 2.2px;
+}
+
+.page-heading h1 {
+  margin: 0;
+
+  font-size: clamp(
+          30px,
+          5vw,
+          43px
+  );
+
+  line-height: 1.05;
+
+  letter-spacing: -1.5px;
+
+  font-weight: 900;
+
+  background:
+          linear-gradient(
+                  90deg,
+                  #ffffff,
+                  #c7d2fe
+          );
+
+  -webkit-background-clip: text;
+
+  background-clip: text;
+
+  color: transparent;
+}
+
+.page-heading p {
+  margin:
+          11px 0 0;
+
+  color: #64748b;
+
+  font-size: 14px;
+
+  line-height: 1.6;
+}
+
+
+/* =========================================================
+   BUTTONS
+========================================================= */
+
+.primary-button {
+  border: none;
+
+  padding:
+          12px 19px;
+
+  border-radius: 11px;
+
+  background:
+          linear-gradient(
+                  135deg,
+                  #4f46e5,
+                  #7c3aed
+          );
+
+  color: #ffffff;
+
+  font-size: 13px;
+
+  font-weight: 800;
+
+  cursor: pointer;
+
+  box-shadow:
+          0 10px 30px
+          rgba(
+                  79,
+                  70,
+                  229,
+                  0.22
+          );
+
+  transition:
+          transform 0.2s ease,
+          box-shadow 0.2s ease;
+}
+
+.primary-button:hover {
+  transform:
+          translateY(-2px);
+
+  box-shadow:
+          0 15px 35px
+          rgba(
+                  79,
+                  70,
+                  229,
+                  0.35
+          );
+}
+
+.secondary-button {
+  border:
+          1px solid
+          rgba(
+                  148,
+                  163,
+                  184,
+                  0.14
+          );
+
+  padding:
+          11px 17px;
+
+  border-radius: 11px;
+
+  background:
+          rgba(
+                  15,
+                  23,
+                  42,
+                  0.75
+          );
+
+  color: #cbd5e1;
+
+  font-size: 13px;
+
+  font-weight: 700;
+
+  cursor: pointer;
+
+  transition:
+          border-color 0.2s ease,
+          background 0.2s ease;
+}
+
+.secondary-button:hover {
+  background: #111827;
+
+  border-color: #475569;
+}
+
+
+/* =========================================================
+   GLASS CARD
+========================================================= */
+
+.glass-card {
+  position: relative;
+
+  overflow: hidden;
+
+  background:
+          linear-gradient(
+                  145deg,
+                  rgba(
+                          15,
+                          23,
+                          42,
+                          0.86
+                  ),
+                  rgba(
+                          15,
+                          23,
+                          42,
+                          0.62
+                  )
+          );
+
+  border:
+          1px solid
+          rgba(
+                  148,
+                  163,
+                  184,
+                  0.11
+          );
+
+  border-radius: 22px;
+
+  box-shadow:
+          0 25px 80px
+          rgba(
+                  0,
+                  0,
+                  0,
+                  0.18
+          );
+
+  backdrop-filter: blur(15px);
+}
+
+
+/* =========================================================
+   DASHBOARD
+========================================================= */
+
+.dashboard-grid {
+  display: grid;
+
+  grid-template-columns:
+        repeat(
+            3,
+            1fr
+        );
+
+  gap: 17px;
+
+  margin-bottom: 22px;
+}
+
+.dashboard-card {
+  position: relative;
+
+  overflow: hidden;
+
+  display: flex;
+
+  flex-direction: column;
+
+  padding: 23px;
+
+  min-height: 170px;
+
+  border:
+          1px solid
+          rgba(
+                  148,
+                  163,
+                  184,
+                  0.09
+          );
+
+  border-radius: 19px;
+
+  background:
+          rgba(
+                  15,
+                  23,
+                  42,
+                  0.70
+          );
+
+  transition:
+          transform 0.25s ease,
+          border-color 0.25s ease;
+}
+
+.dashboard-card::after {
+  content: "";
+
+  position: absolute;
+
+  width: 100px;
+
+  height: 100px;
+
+  right: -40px;
+
+  top: -40px;
+
+  border-radius: 50%;
+
+  background:
+          rgba(
+                  99,
+                  102,
+                  241,
+                  0.10
+          );
+
+  filter: blur(15px);
+}
+
+.dashboard-card:hover {
+  transform:
+          translateY(-4px);
+
+  border-color:
+          rgba(
+                  129,
+                  140,
+                  248,
+                  0.25
+          );
+}
+
+.dashboard-card > span {
+  margin-top: auto;
+
+  color: #64748b;
+
+  font-size: 12px;
+
+  font-weight: 700;
+}
+
+.dashboard-card strong {
+  margin-top: 7px;
+
+  color: #f8fafc;
+
+  font-size: 27px;
+
+  font-weight: 900;
+}
+
+.dashboard-card small {
+  margin-top: 5px;
+
+  color: #475569;
+
+  font-size: 11px;
+}
+
+.dashboard-icon {
+  width: 40px;
+
+  height: 40px;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  border-radius: 12px;
+
+  font-size: 18px;
+
+  font-weight: 900;
+}
+
+.dashboard-icon.purple {
+  background:
+          rgba(
+                  99,
+                  102,
+                  241,
+                  0.13
+          );
+
+  color: #a5b4fc;
+}
+
+.dashboard-icon.green {
+  background:
+          rgba(
+                  34,
+                  197,
+                  94,
+                  0.10
+          );
+
+  color: #86efac;
+}
+
+.dashboard-icon.blue {
+  background:
+          rgba(
+                  6,
+                  182,
+                  212,
+                  0.10
+          );
+
+  color: #67e8f9;
+}
+
+
+/* =========================================================
+   DASHBOARD HERO
+========================================================= */
+
+.dashboard-hero {
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  min-height: 300px;
+
+  padding: 42px;
+
+  background:
+          radial-gradient(
+                  circle at 85% 50%,
+                  rgba(
+                          79,
+                          70,
+                          229,
+                          0.17
+                  ),
+                  transparent 32%
+          ),
+          linear-gradient(
+                  135deg,
+                  rgba(
+                          15,
+                          23,
+                          42,
+                          0.95
+                  ),
+                  rgba(
+                          30,
+                          41,
+                          59,
+                          0.65
+                  )
+          );
+}
+
+.dashboard-hero h2 {
+  max-width: 570px;
+
+  margin: 0;
+
+  font-size:
+          clamp(
+                  28px,
+                  5vw,
+                  42px
+          );
+
+  line-height: 1.1;
+
+  letter-spacing: -1.5px;
+}
+
+.dashboard-hero p {
+  max-width: 570px;
+
+  color: #64748b;
+
+  line-height: 1.7;
+
+  font-size: 14px;
+
+  margin:
+          15px 0 23px;
+}
+
+.hero-shield {
+  width: 160px;
+
+  height: 160px;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  border-radius: 45px;
+
+  font-size: 75px;
+
+  background:
+          linear-gradient(
+                  145deg,
+                  rgba(
+                          79,
+                          70,
+                          229,
+                          0.18
+                  ),
+                  rgba(
+                          124,
+                          58,
+                          237,
+                          0.10
+                  )
+          );
+
+  border:
+          1px solid
+          rgba(
+                  129,
+                  140,
+                  248,
+                  0.16
+          );
+
+  box-shadow:
+          0 0 70px
+          rgba(
+                  79,
+                  70,
+                  229,
+                  0.16
+          );
+
+  animation:
+          shieldFloat 4s ease-in-out infinite;
+}
+
+@keyframes shieldFloat {
+
+  0%,
+  100% {
+    transform:
+            translateY(0);
+  }
+
+  50% {
+    transform:
+            translateY(-8px);
+  }
+}
+
+
+/* =========================================================
+   HISTORY
+========================================================= */
+
+.history-grid {
+  display: grid;
+
+  grid-template-columns:
+        repeat(
+            2,
+            1fr
+        );
+
+  gap: 16px;
+}
+
+.history-card {
+  padding: 22px;
+
+  border:
+          1px solid
+          rgba(
+                  148,
+                  163,
+                  184,
+                  0.09
+          );
+
+  border-radius: 18px;
+
+  background:
+          rgba(
+                  15,
+                  23,
+                  42,
+                  0.72
+          );
+
+  transition:
+          transform 0.22s ease,
+          border-color 0.22s ease;
+}
+
+.history-card:hover {
+  transform:
+          translateY(-3px);
+
+  border-color:
+          rgba(
+                  129,
+                  140,
+                  248,
+                  0.22
+          );
+}
+
+.history-card-top {
+  display: flex;
+
+  align-items: flex-start;
+
+  justify-content: space-between;
+
+  gap: 15px;
+}
+
+.history-type {
+  display: flex;
+
+  align-items: center;
+
+  gap: 11px;
+}
+
+.history-icon {
+  width: 38px;
+
+  height: 38px;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  border-radius: 11px;
+
+  color: #fbbf24;
+
+  background:
+          rgba(
+                  245,
+                  158,
+                  11,
+                  0.09
+          );
+}
+
+.history-type strong {
+  display: block;
+
+  color: #e2e8f0;
+
+  font-size: 14px;
+
+  font-weight: 800;
+}
+
+.history-type small {
+  display: block;
+
+  color: #475569;
+
+  font-size: 10px;
+
+  margin-top: 4px;
+}
+
+.risk-badge {
+  padding:
+          6px 10px;
+
+  border-radius: 50px;
+
+  font-size: 9px;
+
+  font-weight: 900;
+
+  letter-spacing: 0.8px;
+
+  border: 1px solid;
+}
+
+.risk-badge.critical {
+  color: #fca5a5;
+
+  background:
+          rgba(
+                  239,
+                  68,
+                  68,
+                  0.09
+          );
+
+  border-color:
+          rgba(
+                  239,
+                  68,
+                  68,
+                  0.20
+          );
+}
+
+.risk-badge.high {
+  color: #fdba74;
+
+  background:
+          rgba(
+                  249,
+                  115,
+                  22,
+                  0.09
+          );
+
+  border-color:
+          rgba(
+                  249,
+                  115,
+                  22,
+                  0.20
+          );
+}
+
+.risk-badge.suspicious {
+  color: #fde047;
+
+  background:
+          rgba(
+                  234,
+                  179,
+                  8,
+                  0.09
+          );
+
+  border-color:
+          rgba(
+                  234,
+                  179,
+                  8,
+                  0.20
+          );
+}
+
+.risk-badge.low {
+  color: #86efac;
+
+  background:
+          rgba(
+                  34,
+                  197,
+                  94,
+                  0.08
+          );
+
+  border-color:
+          rgba(
+                  34,
+                  197,
+                  94,
+                  0.18
+          );
+}
+
+.history-message {
+  margin:
+          19px 0;
+
+  padding:
+          13px 15px;
+
+  color: #94a3b8;
+
+  font-size: 12px;
+
+  line-height: 1.6;
+
+  background:
+          rgba(
+                  2,
+                  6,
+                  23,
+                  0.55
+          );
+
+  border-radius: 11px;
+
+  border:
+          1px solid
+          rgba(
+                  148,
+                  163,
+                  184,
+                  0.05
+          );
+
+  display: -webkit-box;
+
+  -webkit-line-clamp: 3;
+
+  -webkit-box-orient: vertical;
+
+  overflow: hidden;
+}
+
+.history-bottom {
+  display: flex;
+
+  gap: 35px;
+
+  padding-top: 15px;
+
+  border-top:
+          1px solid
+          rgba(
+                  148,
+                  163,
+                  184,
+                  0.07
+          );
+}
+
+.history-bottom div {
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 4px;
+}
+
+.history-bottom small {
+  color: #475569;
+
+  font-size: 10px;
+
+  font-weight: 700;
+}
+
+.history-bottom strong {
+  color: #cbd5e1;
+
+  font-size: 14px;
+}
+
+
+/* =========================================================
+   EMPTY STATE
+========================================================= */
+
+.empty-state {
+  padding:
+          75px 25px;
+
+  text-align: center;
+}
+
+.empty-icon {
+  width: 70px;
+
+  height: 70px;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  margin:
+          0 auto 18px;
+
+  border-radius: 22px;
+
+  background:
+          rgba(
+                  99,
+                  102,
+                  241,
+                  0.08
+          );
+
+  color: #818cf8;
+
+  font-size: 32px;
+}
+
+.empty-state h2 {
+  margin: 0;
+
+  font-size: 20px;
+}
+
+.empty-state p {
+  color: #64748b;
+
+  font-size: 13px;
+
+  margin:
+          8px 0 20px;
+}
+
+
+/* =========================================================
+   ERROR
+========================================================= */
+
+.error-card {
+  padding: 16px 18px;
+
+  margin-bottom: 18px;
+
+  border-radius: 13px;
+
+  background:
+          rgba(
+                  127,
+                  29,
+                  29,
+                  0.18
+          );
+
+  border:
+          1px solid
+          rgba(
+                  248,
+                  113,
+                  113,
+                  0.20
+          );
+
+  color: #fca5a5;
+
+  font-size: 13px;
+}
+
+
+/* =========================================================
+   LOADER
+========================================================= */
+
+.loader {
+  width: 30px;
+
+  height: 30px;
+
+  margin:
+          0 auto 15px;
+
+  border-radius: 50%;
+
+  border:
+          3px solid
+          #1e293b;
+
+  border-top-color:
+          #6366f1;
+
+  animation:
+          spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+
+  to {
+    transform:
+            rotate(360deg);
+  }
+}
+
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media (max-width: 900px) {
+
+  .navbar {
+    padding: 0 22px;
+  }
+
+  .status-pill {
+    display: none;
+  }
+
+  .dashboard-grid {
+    grid-template-columns:
+            1fr;
+  }
+
+  .history-grid {
+    grid-template-columns:
+            1fr;
+  }
+
+  .dashboard-hero {
+    padding: 30px;
+  }
+
+  .hero-shield {
+    width: 120px;
+    height: 120px;
+    font-size: 55px;
+  }
+}
+
+
+@media (max-width: 650px) {
+
+  .navbar {
+    min-height: 65px;
+
+    padding: 0 14px;
+
+    gap: 10px;
+  }
+
+  .brand span {
+    display: none;
+  }
+
+  .brand strong {
+    font-size: 15px;
+  }
+
+  .brand-icon {
+    width: 38px;
+    height: 38px;
+  }
+
+  .nav-links {
+    gap: 2px;
+  }
+
+  .nav-link {
+    padding:
+            8px 9px;
+
+    font-size: 11px;
+  }
+
+  .app-page {
+    padding:
+            35px 14px 60px;
+  }
+
+  .page-heading {
+    align-items: flex-start;
+
+    flex-direction: column;
+  }
+
+  .dashboard-hero {
+    flex-direction: column;
+
+    align-items: flex-start;
+
+    padding: 27px;
+  }
+
+  .hero-shield {
+    align-self: center;
+
+    width: 110px;
+
+    height: 110px;
+  }
+
+  .history-card {
+    padding: 17px;
+  }
+
+  .history-card-top {
+    flex-direction: column;
+  }
+
+  .risk-badge {
+    align-self: flex-start;
+  }
+}
+/* =========================================================
+   SOURAV JHA — CREATOR BRANDING
+========================================================= */
+
+.creator-badge {
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    margin-top: 20px;
+
+    padding: 8px 13px;
+
+    border-radius: 50px;
+
+    background:
+            rgba(99, 102, 241, 0.08);
+
+    border:
+            1px solid
+            rgba(129, 140, 248, 0.18);
+
+    box-shadow:
+            0 0 25px
+            rgba(99, 102, 241, 0.08);
+}
+
+.creator-badge span {
+    color: #64748b;
+
+    font-size: 8px;
+
+    font-weight: 900;
+
+    letter-spacing: 1.5px;
+}
+
+.creator-badge strong {
+    color: #a5b4fc;
+
+    font-size: 11px;
+
+    font-weight: 800;
+}
+
+
+/* =========================================================
+   PREMIUM BRAND EFFECT
+========================================================= */
+
+.brand strong {
+    background:
+            linear-gradient(
+                    90deg,
+                    #ffffff,
+                    #a5b4fc,
+                    #67e8f9
+            );
+
+    background-size: 200% auto;
+
+    -webkit-background-clip: text;
+
+    background-clip: text;
+
+    -webkit-text-fill-color: transparent;
+
+    animation:
+            brandShine 4s linear infinite;
+}
+
+@keyframes brandShine {
+
+    0% {
+        background-position: 0% center;
+    }
+
+    100% {
+        background-position: 200% center;
+    }
+}
+
+
+/* =========================================================
+   COOL NAVBAR GLOW
+========================================================= */
+
+.navbar::after {
+    content: "";
+
+    position: absolute;
+
+    left: 15%;
+
+    right: 15%;
+
+    bottom: -1px;
+
+    height: 1px;
+
+    background:
+            linear-gradient(
+                    90deg,
+                    transparent,
+                    rgba(99, 102, 241, 0.55),
+                    rgba(34, 211, 238, 0.45),
+                    transparent
+            );
+
+    filter:
+            blur(1px);
+}
+
+
+/* =========================================================
+   SCAN BUTTON GLOW
+========================================================= */
+
+.primary-button:hover {
+    box-shadow:
+            0 0 25px
+            rgba(99, 102, 241, 0.30),
+            0 15px 40px
+            rgba(79, 70, 229, 0.25);
+}
+
+
+/* =========================================================
+   FUTURISTIC BACKGROUND
+========================================================= */
+
+.app-shell::before {
+    content: "";
+
+    position: fixed;
+
+    inset: 0;
+
+    pointer-events: none;
+
+    z-index: -1;
+
+    background-image:
+            linear-gradient(
+                    rgba(255,255,255,0.018) 1px,
+                    transparent 1px
+            ),
+            linear-gradient(
+                    90deg,
+                    rgba(255,255,255,0.018) 1px,
+                    transparent 1px
+            );
+
+    background-size:
+            50px 50px;
+
+    mask-image:
+            linear-gradient(
+                    to bottom,
+                    black,
+                    transparent 80%
+            );
+}
+
+
+/* =========================================================
+   COOL DASHBOARD CARD
+========================================================= */
+
+.dashboard-card {
+    backdrop-filter:
+            blur(15px);
+
+    -webkit-backdrop-filter:
+            blur(15px);
+}
+
+.dashboard-card strong {
+    background:
+            linear-gradient(
+                    90deg,
+                    #ffffff,
+                    #a5b4fc
+            );
+
+    -webkit-background-clip: text;
+
+    background-clip: text;
+
+    -webkit-text-fill-color: transparent;
+}
+
+
+/* =========================================================
+   SHIELD GLOW
+========================================================= */
+
+.hero-shield {
+    text-shadow:
+            0 0 20px
+            rgba(129, 140, 248, 0.6),
+            0 0 50px
+            rgba(99, 102, 241, 0.35);
+
+    border:
+            1px solid
+            rgba(129, 140, 248, 0.25);
+}
+
+
+/* =========================================================
+   HISTORY HOVER
+========================================================= */
+
+.history-card:hover {
+    box-shadow:
+            0 15px 50px
+            rgba(0, 0, 0, 0.20);
+
+    transform:
+            translateY(-5px);
+}
+
+
+/* =========================================================
+   ONLINE STATUS
+========================================================= */
+
+.status-pill {
+    box-shadow:
+            0 0 20px
+            rgba(34, 197, 94, 0.06);
+}
+
+
+/* =========================================================
+   FOOTER / CREATOR
+========================================================= */
+
+.creator-footer {
+    text-align: center;
+
+    padding:
+            30px 20px;
+
+    color: #475569;
+
+    font-size: 11px;
+
+    letter-spacing: 0.5px;
+}
+
+.creator-footer strong {
+    color: #818cf8;
+}
+/* ==========================================
+   SOURAV JHA - PREMIUM BRANDING
+========================================== */
+
+.brand-text {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.brand-text strong {
+    font-size: 18px;
+    font-weight: 900;
+}
+
+.brand-text span {
+    color: #94a3b8;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+}
+
+.brand-text b {
+    color: #67e8f9;
+    font-weight: 900;
+    letter-spacing: 1.5px;
+
+    text-shadow:
+            0 0 8px rgba(34, 211, 238, 0.55),
+            0 0 18px rgba(34, 211, 238, 0.25);
+}
+
+
+/* ==========================================
+   LARGE CREATOR BADGE
+========================================== */
+
+.creator-badge {
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    margin-top: 25px;
+
+    padding: 11px 17px;
+
+    border-radius: 13px;
+
+    background:
+            linear-gradient(
+                    135deg,
+                    rgba(79, 70, 229, 0.16),
+                    rgba(6, 182, 212, 0.09)
+            );
+
+    border:
+            1px solid
+            rgba(129, 140, 248, 0.28);
+
+    box-shadow:
+            0 0 30px
+            rgba(79, 70, 229, 0.12);
+
+    transition:
+            transform 0.25s ease,
+            box-shadow 0.25s ease;
+}
+
+.creator-badge:hover {
+    transform: translateY(-3px);
+
+    box-shadow:
+            0 0 35px
+            rgba(99, 102, 241, 0.25);
+}
+
+
+.creator-label {
+    color: #64748b;
+
+    font-size: 9px;
+
+    font-weight: 900;
+
+    letter-spacing: 1.8px;
+}
+
+
+.creator-name {
+    font-size: 14px;
+
+    font-weight: 950;
+
+    letter-spacing: 1px;
+
+    background:
+            linear-gradient(
+                    90deg,
+                    #a5b4fc,
+                    #67e8f9,
+                    #ffffff
+            );
+
+    background-size: 200% auto;
+
+    -webkit-background-clip: text;
+
+    background-clip: text;
+
+    -webkit-text-fill-color: transparent;
+
+    animation:
+            creatorShine 3s linear infinite;
+
+    text-shadow:
+            0 0 20px
+            rgba(103, 232, 249, 0.3);
+}
+
+
+@keyframes creatorShine {
+
+    0% {
+        background-position: 0% center;
+    }
+
+    100% {
+        background-position: 200% center;
+    }
+}
+
+
+/* ==========================================
+   CREATOR FOOTER
+========================================== */
+
+.creator-footer {
+    text-align: center;
+
+    margin-top: 45px;
+
+    padding: 25px;
+
+    color: #475569;
+
+    font-size: 11px;
+
+    line-height: 1.8;
+}
+
+.creator-footer strong {
+    display: inline-block;
+
+    margin-top: 4px;
+
+    color: #67e8f9;
+
+    font-size: 13px;
+
+    font-weight: 900;
+
+    letter-spacing: 1px;
+
+    text-shadow:
+            0 0 12px
+            rgba(34, 211, 238, 0.35);
+}
+/* ==========================================
+   APP
+========================================== */
+
+.app {
+    min-height: 100vh;
+
+    background:
+            #020617;
+
+    color: #e2e8f0;
+}
+
+
+/* ==========================================
+   NAVBAR
+========================================== */
+
+.navbar {
+    position: sticky;
+
+    top: 0;
+
+    z-index: 100;
+
+    width: 100%;
+
+    min-height: 72px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 20px;
+
+    padding:
+            0 28px;
+
+    background:
+            rgba(2, 6, 23, 0.82);
+
+    border-bottom:
+            1px solid
+            rgba(148, 163, 184, 0.08);
+
+    backdrop-filter:
+            blur(20px);
+
+    -webkit-backdrop-filter:
+            blur(20px);
+}
+
+
+/* ==========================================
+   BRAND
+========================================== */
+
+.brand {
+    display: flex;
+
+    align-items: center;
+
+    gap: 11px;
+
+    cursor: pointer;
+
+    user-select: none;
+}
+
+.brand-icon {
+    width: 40px;
+    height: 40px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    border-radius: 12px;
+
+    background:
+            linear-gradient(
+                    135deg,
+                    rgba(79, 70, 229, 0.20),
+                    rgba(6, 182, 212, 0.10)
+            );
+
+    border:
+            1px solid
+            rgba(129, 140, 248, 0.16);
+
+    font-size: 20px;
+
+    box-shadow:
+            0 0 25px
+            rgba(99, 102, 241, 0.10);
+}
+
+
+.brand-text {
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 3px;
+}
+
+.brand-text strong {
+    color: #f8fafc;
+
+    font-size: 16px;
+
+    font-weight: 950;
+
+    letter-spacing: -0.3px;
+}
+
+.brand-text span {
+    color: #475569;
+
+    font-size: 7px;
+
+    font-weight: 900;
+
+    letter-spacing: 1.4px;
+}
+
+.brand-text b {
+    color: #67e8f9;
+
+    font-weight: 900;
+
+    letter-spacing: 1px;
+
+    text-shadow:
+            0 0 10px
+            rgba(34, 211, 238, 0.30);
+}
+
+
+/* ==========================================
+   NAV LINKS
+========================================== */
+
+.nav-links {
+    display: flex;
+
+    align-items: center;
+
+    gap: 6px;
+}
+
+.nav-button {
+    border: 1px solid transparent;
+
+    background: transparent;
+
+    color: #64748b;
+
+    padding:
+            9px 13px;
+
+    border-radius: 9px;
+
+    font-family: inherit;
+
+    font-size: 11px;
+
+    font-weight: 800;
+
+    cursor: pointer;
+
+    transition:
+            color 0.2s ease,
+            background 0.2s ease,
+            border-color 0.2s ease,
+            transform 0.2s ease;
+}
+
+.nav-button:hover {
+    color: #cbd5e1;
+
+    background:
+            rgba(51, 65, 85, 0.35);
+}
+
+.nav-button.active {
+    color: #c7d2fe;
+
+    background:
+            rgba(79, 70, 229, 0.12);
+
+    border-color:
+            rgba(99, 102, 241, 0.18);
+
+    box-shadow:
+            0 0 20px
+            rgba(79, 70, 229, 0.08);
+}
+
+
+/* ==========================================
+   MOBILE NAVBAR
+========================================== */
+
+@media (max-width: 600px) {
+
+    .navbar {
+        padding:
+                0 14px;
+
+        min-height: 66px;
+    }
+
+    .brand-text span {
+        display: none;
+    }
+
+    .brand-text strong {
+        font-size: 14px;
+    }
+
+    .brand-icon {
+        width: 36px;
+        height: 36px;
+
+        font-size: 17px;
+    }
+
+    .nav-button {
+        padding:
+                8px 9px;
+
+        font-size: 10px;
+    }
+}
